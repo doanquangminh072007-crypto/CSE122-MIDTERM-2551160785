@@ -8,8 +8,25 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header id="home">
-        <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+    <header id="home" class="sticky-top shadow-sm">
+      <nav class="navbar navbar-expand-lg bg-white border-bottom">
+        <div class="container">
+                <a class="navbar-brand" href="#home">
+                <img src="assets/images/logo.png" alt="Travel Explorer" height="40"></a>
+            <div class="d-flex align-items-center gap-2 order-lg-last">
+                <a class="btn btn-outline-secondary fw-semibold" href="#cart">
+                    Giỏ hàng <span id="cartCount" class="badge rounded-pill bg-orange">0</span></a>
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+
+
+
+            
+      </nav>
     </header>
     <main>
         <section id="hero">

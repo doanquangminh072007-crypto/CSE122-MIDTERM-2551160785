@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bean &amp; Brew</title>
-    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,30 +22,172 @@
                 </button>
             </div>
 
-
-
-
-            
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav mx-auto gap-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold active text-orange border-bottom border-3" href="#home">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-dark" href="#catalog">Tour du lịch</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-dark" href="#contact">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
       </nav>
     </header>
     <main>
-        <section id="hero">
-            <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
+        <section id="hero" class="position-relative text-white d-flex align-items-center overflow-hidden">
+          <img src="assets/images/banner.jpg" alt="Cà phê đích thực" class="hero-layer object-fit-cover">
+          <div class="hero-layer bg-dark opacity-50"></div>
+
+          <div class="container position-relative">
+            <h1 class="display-4 fw-bold col-lg-6 px-0">Trải nghiệm hương vị cà phê đích thực</h1>
+            <p class="lead">Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng</p>
+            <a href="#catalog" class="btn btn-orange btn-lg fw-semibold">Khám phá thực đơn -></a>
+          </div>
         </section>
-        <section id="catalog">
-            <!-- TODO: 3 cards theo mockup.png -->
+
+        <section id="catalog" class="py-5">
+          <div class="container">
+            <h2 class="text-center fw-bold">Thực đơn nổi bật</h2>
+            <div class="mx-auto mb-4 bg-orange" style="width: 60px; height: 3px"></div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                  <div class="card h-100 shadow-sm">
+                    <img src="assets/images/item-01.jpg" class="card-img-top p-1" alt="Vịnh Hạ Long">
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="h5 fw-bold">Cà phê sữa đá</h3>
+                        <p class="text-secondary small flex-grow-1">Đậm đà thơm ngon đúng vị việt</p>
+                        <p class="fs-5 fw-bold text-orange">35.000 đ</p>
+                        <button class="btn btn-orange w-100 fw-semibold add-tour">+ Thêm vào giỏ</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <img src="assets/images/item-02.jpg" class="card-img-top p-1" alt="Phố cổ Hội An">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 fw-bold">Matcha Latte</h3>
+                            <p class="text-secondary small flex-grow-1">Vị trà xanh thanh mát, béo nhẹ</p>
+                            <p class="fs-5 fw-bold text-orange">55.000 đ</p>
+                            <button class="btn btn-orange w-100 fw-semibold add-tour">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <img src="assets/images/item-03.jpg" class="card-img-top p-1" alt="Ruộng bậc thang Sa Pa">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 fw-bold">Bánh Tiramisu</h3>
+                            <p class="text-secondary small flex-grow-1">Mềm mịn, hương vị Ý đặc trưng</p>
+                            <p class="fs-5 fw-bold text-orange">65.000 đ</p>
+                            <button class="btn btn-orange w-100 fw-semibold add-tour">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
         </section>
-        <section id="cart">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-        </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+
+        <div class="bg-lightblue py-4">
+          <div class="container">
+            <div class="row g-4">
+
+                <section id="cart" class="col-lg-8">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h4 fw-bold text-navy">Giỏ hàng của bạn</h2>
+
+                        <div class="table-responsive">
+                          <table class="table align-middle">
+                            <thead class="table-light">
+                              <tr>
+                                <th>Món</th>
+                                <th>Đơn giá</th>
+                                <th>Số lượng</th>
+                                <th>Thành tiền</th>
+                                <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartBody"></tbody>
+                          </table>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button id="clearCart" class="btn btn-outline-secondary btn-sm">Xóa giỏ hàng</button>
+                            <p class="fs-4 fw-bold mb-0">
+                            Tổng tiền: <span id="cartTotal" class="text-orange">0 đ</span>
+                            </p>
+                        </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="checkout" class="col-lg-4">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                      <h2 class="h4 fw-bold text-navy">Thông tin đặt tour</h2>
+                      <form id="bookingForm" novalidate>
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label fw-semibold small">Họ và tên *</label>
+                            <input id="fullName" class="form-control" placeholder="Nhập họ và tên" required>
+                            <div class="invalid-feedback">Vui lòng nhập họ và tên.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold small">Email *</label>
+                            <input id="email" type="email" class="form-control" placeholder="name@example.com" required>
+                            <div class="invalid-feedback">Email không hợp lệ.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label fw-semibold small">Số điện thoại *</label>
+                            <input id="phone" type="tel" class="form-control" placeholder="Nhập 10 chữ số" pattern="[0-9]{10}" required>
+                            <div class="invalid-feedback">Nhập đúng 10 chữ số.</div>
+                        </div>
+                        <button class="btn btn-orange w-100 fw-semibold">Đặt tour</button>
+                        <div id="formStatus" class="mt-2 small fw-semibold"></div>
+                      </form>
+                    </div>
+                  </div>
+                </section>
+            </div>
+          </div>
+        </div>
     </main>
-    <footer id="contact">
-        <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+    <footer id="contact" class="bg-navy text-white pt-4 pb-3">
+      <div class="container">
+        <div class="row g-3 text-center text-md-start">
+            <div class="col-md-4">
+                <h3 class="h6 fw-bold mb-2">Bean & Brew</h3>
+                <p class="small text-white-50 mb-0">Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng</p>
+            </div>
+
+            <div class="col-md-4 text-md-center">
+                <h3 class="h6 fw-bold mb-2">Liên kết nhanh</h3>
+                <p class="small mb-0">
+                    <a href="#home" class="text-white-50 text-decoration-none">Trang chủ</a> ·
+                    <a href="#catalog" class="text-white-50 text-decoration-none">Thực đơn</a> ·
+                    <a href="#contact" class="text-white-50 text-decoration-none">Liên hệ</a>
+                </p>
+            </div>
+
+            <div class="col-md-4 text-md-end">
+                <h3 class="h6 fw-bold mb-2">Thông tin liên hệ</h3>
+                <p class="small text-white-50 mb-0">Hà Nội, Việt Nam</p>
+            </div>
+        </div>
+        <hr class="border-light opacity-25 my-3">
+        <p class="text-center small text-white-50 mb-0">
+            © 2026 Bean & Brew · CSE122 – Đại học Thủy Lợi
+        </p>
+      </div>
     </footer>
-    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

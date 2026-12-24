@@ -20,7 +20,7 @@
     color: #fff;
 }
 .btn-orange:hover,
-{
+.btn-orange:active {
     background-color: #7f3509;
     border-color: #7f3509;
     color: #fff;

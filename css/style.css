@@ -1,31 +1,36 @@
 /* Bài thi CSE122: viết CSS tại đây. */
-.text-orange {
-    color: #b95408;
+.text-orange { 
+    color: #97400b; 
 }
-.bg-orange {
-    background-color: #b95408;
+.bg-orange { 
+    background-color: #97400b; 
 }
-.text-brown {
-    color: #97400b;
+.text-brown{ 
+    color: #48240f; 
 }
-.bg-brown {
-    background-color: #97400b;
+.bg-brown { 
+    background-color: #48240f; 
 }
-.bg-lightblue {
-    background-color: #e3f2fd;
+.bg-lightblue { 
+    background-color: #fff8ef; 
 }
 .btn-orange {
-    background-color: #b95408;
-    border-color: #b95408;
+    background-color: #97400b;
+    border-color: #97400b;
     color: #fff;
 }
-.btn-orange:hover {
-    background-color: #9c4506;
-    border-color: #9c4506;
+.btn-orange:hover,
+{
+    background-color: #7f3509;
+    border-color: #7f3509;
     color: #fff;
 }
-#hero {
-    min-height: 420px;
+.navbar-nav .nav-link.active {
+    color: #97400b;
+    border-color: #97400b !important;
+}
+#hero { 
+    min-height: 420px; 
 }
 .hero-layer {
     position: absolute;
@@ -34,5 +39,5 @@
     height: 100%;
 }
 #catalog .card-img-top {
-    height: 190px;
+    height: 210px;
 }
